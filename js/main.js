@@ -31,9 +31,6 @@ const waMasajes = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(
 const waMadero = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(
   "Hola Karla, quiero información sobre la sesión individual de maderoterapia por 50 €, el bono de 5 sesiones y los bonos personalizados. ¿Qué me recomiendas?"
 )}`;
-const waDrenajeCorporal = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(
-  "Hola Karla, quiero información sobre el drenaje linfático brasileño corporal y la promoción de este mes."
-)}`;
 const waDrenajeFacial = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(
   "Hola Karla, quiero información sobre el drenaje facial y el precio de lanzamiento para las primeras clientas."
 )}`;
@@ -46,8 +43,18 @@ const waBelleza = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(
 
 setHref("waMasajes", waMasajes);
 setHref("waHolistico", waHolistico);
-setHref("waMadero", waMadero);
-setHref("waDrenajeCorporal", waDrenajeCorporal);
+const maderoPromo = $id("maderoPromo");
+const refreshMaderoPromo = () => {
+  const active = maderoPromo && Date.now() < Date.parse(maderoPromo.dataset.until);
+  if (maderoPromo) maderoPromo.hidden = !active;
+  const promoDraft = "Hola Karla, quiero consultar la oferta de diciembre de 5 sesiones de maderoterapia por 180 €. ¿Qué disponibilidad tienes?";
+  setHref("waMadero", active ? `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(promoDraft)}` : waMadero);
+};
+refreshMaderoPromo();
+if (maderoPromo) {
+  window.addEventListener("pageshow", refreshMaderoPromo);
+  window.setInterval(refreshMaderoPromo, 60_000);
+}
 setHref("waDrenajeFacial", waDrenajeFacial);
 setHref("waBelleza", waBelleza);
 
@@ -146,7 +153,6 @@ const data = {
     img: "img/reductores.jpg",
     alt: "Tratamientos reductores y maderoterapia",
     items: [
-      "Drenaje linfático brasileño corporal",
       "Drenaje facial",
       "Maderoterapia moldeadora",
     ],
@@ -158,8 +164,6 @@ const data = {
     alt: "Tratamientos de belleza",
     items: [
       "Lifting y tinte de pestañas",
-      "Extensión de pestañas pelo a pelo",
-      "Depilación de cejas con pinza",
       "Diseño de cejas con henna",
       "Manicura",
       "Esmaltado semipermanente",
