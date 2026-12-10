@@ -44,11 +44,29 @@ const waBelleza = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(
 setHref("waMasajes", waMasajes);
 setHref("waHolistico", waHolistico);
 const maderoPromo = $id("maderoPromo");
+const maderoWelcome = $id("maderoWelcome");
+const promoActive = () => Boolean(maderoPromo && Date.now() < Date.parse(maderoPromo.dataset.until));
+const showMaderoWelcome = () => {
+  if (!promoActive() || typeof maderoWelcome?.showModal !== "function" || maderoWelcome.open || (location.hash && location.hash !== "#inicio")) return;
+  const key = "kc-madero-offer-dec-2026";
+  try { if (sessionStorage.getItem(key)) return; } catch {}
+  maderoWelcome.showModal();
+  document.body.classList.add("offerOpen");
+  try { sessionStorage.setItem(key, "shown"); } catch {}
+};
+maderoWelcome?.addEventListener("close", () => document.body.classList.remove("offerOpen"));
+maderoWelcome?.addEventListener("click", (event) => {
+  if (event.target === maderoWelcome) maderoWelcome.close();
+});
+$id("maderoWelcomeClose")?.addEventListener("click", () => maderoWelcome.close());
 const refreshMaderoPromo = () => {
-  const active = maderoPromo && Date.now() < Date.parse(maderoPromo.dataset.until);
+  const active = promoActive();
   if (maderoPromo) maderoPromo.hidden = !active;
   const promoDraft = "Hola Karla, quiero consultar la oferta de diciembre de 5 sesiones de maderoterapia por 180 €. ¿Qué disponibilidad tienes?";
-  setHref("waMadero", active ? `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(promoDraft)}` : waMadero);
+  const promoUrl = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(promoDraft)}`;
+  setHref("waMadero", active ? promoUrl : waMadero);
+  if (active) setHref("waMaderoWelcome", promoUrl);
+  else if (maderoWelcome?.open) maderoWelcome.close();
 };
 refreshMaderoPromo();
 if (maderoPromo) {
@@ -89,12 +107,14 @@ const finishIntro = () => {
   if (!intro || intro.classList.contains("isLeaving")) return;
   intro.classList.add("isLeaving");
   document.body.classList.remove("introActive");
-  window.setTimeout(() => { intro.hidden = true; }, 850);
+  window.setTimeout(() => { intro.hidden = true; showMaderoWelcome(); }, 850);
 };
 if (intro) {
   document.body.classList.add("introActive");
   window.setTimeout(finishIntro, prefersReducedMotion ? 700 : 3900);
   introSkip?.addEventListener("click", finishIntro);
+} else {
+  window.setTimeout(showMaderoWelcome, 450);
 }
 
 // ==== Reveal ====

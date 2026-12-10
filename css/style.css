@@ -1837,3 +1837,13 @@ h1 span{
   0%, 100%{ box-shadow: 0 8px 22px rgba(90,50,31,.08); }
   50%{ box-shadow: 0 10px 32px rgba(139,79,53,.24), 0 0 0 5px rgba(168,111,76,.06); }
 }
+
+/* Timed maderoterapia welcome offer */
+.maderoWelcome { box-sizing: border-box; width: min(94vw, 475px); max-height: 88vh; max-height: 88dvh; padding: 0; border: 1px solid #e6d4bd; border-radius: 24px; color: #39251e; background: linear-gradient(145deg,#fff8ed,#f2e3cf); box-shadow: 0 24px 80px rgba(37,24,19,.32); }
+.maderoWelcome::backdrop { background: rgba(37,24,19,.64); backdrop-filter: blur(7px); }
+.maderoWelcome .offerCopy { padding: clamp(26px,7vw,46px); }
+.maderoWelcome .offerCopy h2 { font-size: clamp(32px,8vw,48px); }
+.maderoWelcome .maderoWelcomePrice { display: flex; align-items: baseline; gap: .65rem; margin: .15rem 0 1.15rem; }
+.maderoWelcome .maderoWelcomePrice strong { color: #6b3f2a; font-size: clamp(39px,10vw,62px); line-height: 1.15; }
+.maderoWelcome .maderoWelcomePrice del { font-size: 17px; }
+.maderoWelcome .btn { align-self: stretch; justify-content: center; text-align: center; }
