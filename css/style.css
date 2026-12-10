@@ -1847,3 +1847,8 @@ h1 span{
 .maderoWelcome .maderoWelcomePrice strong { color: #6b3f2a; font-size: clamp(39px,10vw,62px); line-height: 1.15; }
 .maderoWelcome .maderoWelcomePrice del { font-size: 17px; }
 .maderoWelcome .btn { align-self: stretch; justify-content: center; text-align: center; }
+
+/* Persistent entry to the December offer */
+.flashOffer.maderoOfferButton[hidden] { display: none; }
+.flashOffer.maderoOfferButton.isVisible { animation: none; min-width: 0; max-width: calc(100vw - 24px); bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px)); }
+.flashOffer.maderoOfferButton:focus-visible { outline: 3px solid #f0c999; outline-offset: 3px; }

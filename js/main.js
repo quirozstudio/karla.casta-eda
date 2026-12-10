@@ -45,15 +45,20 @@ setHref("waMasajes", waMasajes);
 setHref("waHolistico", waHolistico);
 const maderoPromo = $id("maderoPromo");
 const maderoWelcome = $id("maderoWelcome");
+const maderoOfferButton = $id("maderoOfferButton");
 const promoActive = () => Boolean(maderoPromo && Date.now() < Date.parse(maderoPromo.dataset.until));
-const showMaderoWelcome = () => {
-  if (!promoActive() || typeof maderoWelcome?.showModal !== "function" || maderoWelcome.open || (location.hash && location.hash !== "#inicio")) return;
+const showMaderoWelcome = (manual = false) => {
+  if (!promoActive() || typeof maderoWelcome?.showModal !== "function" || maderoWelcome.open) return;
   const key = "kc-madero-offer-dec-2026";
-  try { if (sessionStorage.getItem(key)) return; } catch {}
+  if (!manual) {
+    if (location.hash && location.hash !== "#inicio") return;
+    try { if (sessionStorage.getItem(key)) return; } catch {}
+  }
   maderoWelcome.showModal();
   document.body.classList.add("offerOpen");
   try { sessionStorage.setItem(key, "shown"); } catch {}
 };
+maderoOfferButton?.addEventListener("click", () => showMaderoWelcome(true));
 maderoWelcome?.addEventListener("close", () => document.body.classList.remove("offerOpen"));
 maderoWelcome?.addEventListener("click", (event) => {
   if (event.target === maderoWelcome) maderoWelcome.close();
@@ -62,6 +67,7 @@ $id("maderoWelcomeClose")?.addEventListener("click", () => maderoWelcome.close()
 const refreshMaderoPromo = () => {
   const active = promoActive();
   if (maderoPromo) maderoPromo.hidden = !active;
+  if (maderoOfferButton) maderoOfferButton.hidden = !active || typeof maderoWelcome?.showModal !== "function";
   const promoDraft = "Hola Karla, quiero consultar la oferta de diciembre de 5 sesiones de maderoterapia por 180 €. ¿Qué disponibilidad tienes?";
   const promoUrl = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(promoDraft)}`;
   setHref("waMadero", active ? promoUrl : waMadero);
